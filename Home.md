@@ -10,6 +10,7 @@ Welcome to the CordField.org wiki!
     1. Explore Tasks -> application -> bootRun and right click on it to `Modify Run Configuration`.
     1. Paste the following on the `Environment variables:` line:
     1. `DB_DOMAIN=localhost;DB_USERNAME=postgres;CORD_ADMIN_PASSWORD=admin;DB_DATABASE=cordfield;DB_PASSWORD=asdfasdf`
+    1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16`.
     1. Double click the `bootRun` to start the api.
 1. Open VS Code in the `/frontend` folder.
     1. Run `yarn`.
