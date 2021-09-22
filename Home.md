@@ -2,3 +2,14 @@ Welcome to the CordField.org wiki!
 
 ## Development Setup
 
+1. Clone the repo.
+1. Install Docker Desktop and run `docker run --name cfdotorgdb -p 5432:5432 -e POSTGRES_PASSWORD=asdfasdf -d postgres` in a terminal to start a Postgres database
+1. Open Intellij Community Edition in the `/api` folder.
+    1. It should run a gradle task to install dependencies.
+    1. Modify the gradle bootRun task by clicking on the right-side edge tab `Gradle`.
+    1. Explore Tasks -> application -> bootRun and right click on it to `Modify Run Configuration`.
+    1. Paste the following on the `Environment variables:` line:
+    1. `DB_DOMAIN=localhost;DB_USERNAME=postgres;CORD_ADMIN_PASSWORD=admin;DB_DATABASE=cordfield;DB_PASSWORD=asdfasdf`
+1. Open VS Code in the `/frontend` folder.
+    1. Run `yarn`.
+    1. Run `yarn start`.
