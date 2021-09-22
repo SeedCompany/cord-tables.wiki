@@ -3,7 +3,9 @@ Welcome to the CordField.org wiki!
 ## Development Setup
 
 1. Clone the repo.
-1. Install Docker Desktop and run `docker run --name cfdotorgdb -p 5432:5432 -e POSTGRES_PASSWORD=asdfasdf -d postgres` in a terminal to start a Postgres database
+1. Install Docker Desktop
+    1. run `docker run --name cfdotorgdb -p 5432:5432 -e POSTGRES_PASSWORD=asdfasdf -d postgres` in a terminal to start a Postgres database.
+    1. Use pgAdmin or similar and create a database called `cordfield`.
 1. Open Intellij Community Edition in the `/api` folder.
     1. It should run a gradle task to install dependencies.
     1. Modify the gradle bootRun task by clicking on the right-side edge tab `Gradle`.
