@@ -17,3 +17,4 @@ Welcome to the CordField.org wiki!
 1. Open VS Code in the `/frontend` folder.
     1. Run `yarn`.
     1. Run `yarn start`.
+1. Install live reload chrome extension [here](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei)
