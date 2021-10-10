@@ -7,6 +7,7 @@ Welcome to the CordField.org wiki!
     1. run `docker run --name cfdotorgdb -p 5432:5432 -e POSTGRES_PASSWORD=asdfasdf -d postgres` in a terminal to start a Postgres database.
     1. Use pgAdmin or similar and create a database called `cordfield`.
 1. Open VS Code in the `/frontend` folder.
+    1. Create a `.env` file in the `/frontend` folder. Add a line to it: `SERVER_URL=http://localhost:8080/`
     1. Run `yarn`.
     1. Run `yarn start`.
 1. From the repo root, run `./scripts/buildFEandUpdateAPI.sh` to put the front end build output into the API's resources/static folder. You may need to grant execute permissions on the `scripts/*` files.
