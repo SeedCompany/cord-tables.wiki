@@ -17,7 +17,7 @@ Welcome to the CordField.org wiki!
     1. Explore Tasks -> application -> bootRun and right click on it to `Modify Run Configuration`.
     1. Paste the following on the `Environment variables:` line:
     1. `DB_DOMAIN=localhost;DB_USERNAME=postgres;DB_DATABASE=cordfield;DB_PASSWORD=asdfasdf;DB_PORT=5432;CORD_ADMIN_PASSWORD=admin;`
-    1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16`.
+    1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16` or Oracle JDK 17`.
     1. Double click the `bootRun` to start the api.
 
 1. Install live reload chrome extension [here](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei)
