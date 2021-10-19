@@ -26,7 +26,7 @@ DB_PORT=5432;
 CORD_ADMIN_PASSWORD=admin;   
 CORD_API_GRAPHQL_URL=https://api.dev.cordfield.com/graphql;  
 CORD_API_EMAIL=ask;   
-CORD_API_PASSWORD=michael  
+CORD_API_PASSWORD=michael;  
     1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16` or Oracle JDK 17.
     1. Double click the `bootRun` to start the api.
 
