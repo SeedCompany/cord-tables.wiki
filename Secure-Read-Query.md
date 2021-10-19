@@ -1,7 +1,7 @@
 The following is a snippet that reflects our current pattern for secure list on a table
 
 ```sql
-with row_level_access as 
+with row_level_access as -- this CTE is used to determine if the requestor has access to the row via an explicit row grant
 (
     select row 
     from admin.group_row_access as a  
@@ -12,7 +12,7 @@ with row_level_access as
     where a.table_name = 'sc.languages_ex'
     and c.token = :token
 ), 
-column_level_access as 
+column_level_access as -- this CTE is used to determine if the requestor has access to the column via a column grant on any of their assigned roles
 (
     select column_name 
     from admin.global_role_column_grants a 
