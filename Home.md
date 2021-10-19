@@ -10,7 +10,7 @@ Welcome to the CordField.org wiki!
 1. Create a `.env` file in the `/frontend` folder. Add a line to it: `SERVER_URL=http://localhost:8080/`
 1. Run `yarn`.
 1. Run `yarn start`.
-1. From the repo root, run `./scripts/buildFEandUpdateAPI.sh` to put the front end build output into the API's resources/static folder. You may need to grant execute permissions on the `scripts/*` files.
+1. From the repo root, run `./scripts/buildFEandUpdateAPI.sh` to put the front end build output into the API's `resources/static` folder. You may need to grant execute permissions on the `scripts/*` files.
 1. Open Intellij Community Edition in the `/api` folder.
 1. It should run a gradle task to install dependencies.
 1. To modify the run configuration, find the dropdown menu that runs your code, usually with `api [bootRun]` in it and click on it to `Edit Configuration`.
