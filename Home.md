@@ -25,7 +25,7 @@ DB_DATABASE=cordfield;
 DB_PASSWORD=asdfasdf;  
 DB_PORT=5432;  
 CORD_ADMIN_PASSWORD=admin;
-CORD_API_GRAPHQL_URL=https://api.dev.cordfield.com
+CORD_API_GRAPHQL_URL=https://api.dev.cordfield.com/graphql  
 CORD_API_EMAIL=ask
 CORD_API_PASSWORD=michael
 ```
