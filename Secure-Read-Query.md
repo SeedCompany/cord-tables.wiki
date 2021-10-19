@@ -43,3 +43,6 @@ from sc.languages_ex
                 owning_person = (select person from admin.tokens where token = :token);
 
 ```
+
+- `:token` is a named parameter that is passed in using `JdbcTemplate`.
+- The table and column names are hand written. Each table has its own custom query in that sense. Abstractions are currently forbidden. 
