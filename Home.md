@@ -15,20 +15,18 @@ Welcome to the CordField.org wiki!
     1. It should run a gradle task to install dependencies.
     1. Modify the gradle bootRun task by clicking on the right-side edge tab `Gradle`.
     1. Explore Tasks -> application -> bootRun and right click on it to `Modify Run Configuration`.
-    1. Paste the following on the `Environment variables:` line:
-```
-SERVER_PORT=8080;
-SERVER_URL=http://localhost:8080
-DB_DOMAIN=localhost;  
+    1. Paste the following on the `Environment variables:` line:  
+SERVER_PORT=8080;  
+SERVER_URL=http://localhost:8080   
+DB_DOMAIN=localhost;    
 DB_USERNAME=postgres;  
 DB_DATABASE=cordfield;  
 DB_PASSWORD=asdfasdf;  
 DB_PORT=5432;  
-CORD_ADMIN_PASSWORD=admin;
+CORD_ADMIN_PASSWORD=admin;   
 CORD_API_GRAPHQL_URL=https://api.dev.cordfield.com/graphql  
-CORD_API_EMAIL=ask
-CORD_API_PASSWORD=michael
-```
+CORD_API_EMAIL=ask   
+CORD_API_PASSWORD=michael  
     1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16` or Oracle JDK 17.
     1. Double click the `bootRun` to start the api.
 
