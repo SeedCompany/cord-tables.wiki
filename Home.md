@@ -14,7 +14,8 @@ Welcome to the CordField.org wiki!
 1. Open Intellij Community Edition in the `/api` folder.
     1. It should run a gradle task to install dependencies.
     1. Modify the gradle bootRun task by clicking on the right-side edge tab `Gradle`.
-    1. Explore Tasks -> application -> bootRun and right click on it to `Modify Run Configuration`.
+    1. Find the dropdown menu that runs your code, usually with `api [bootRun]` in it and click on it to `Edit Configuration`.
+    1. Rename the run config to `LOCAL`
     1. Paste the following on the `Environment variables:` line:  
 SERVER_PORT=8080;  
 SERVER_URL=http://localhost:8080;   
