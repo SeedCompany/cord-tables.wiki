@@ -31,3 +31,9 @@ CORD_API_PASSWORD=michael;
 1. Click the play but on the `LOCAL` dropdown to start the api.
 
 1. Install live reload chrome extension [here](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei)
+
+### Development Setup using WSL: 
+
+Follow the above instructions, but with a modified step 15: 
+* Click on wrench icon in the gradle tab and use the wizard to download openjdk-16 (JDK-17 will give an error) 
+* Disable Android Plugin by going to File > Settings > Plugins > Android 
