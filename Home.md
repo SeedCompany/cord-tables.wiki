@@ -4,8 +4,12 @@ Welcome to the CordField.org wiki!
 
 1. Clone the repo.
 1. Install Docker Desktop
-1. Run `docker run --name cfdotorgdb -p 5432:5432 -e POSTGRES_PASSWORD=asdfasdf -d postgres` in a terminal to start a Postgres database.
-1. Use pgAdmin or similar and create a database called `cordfield`.
+1. `cd` into the `docker` folder. Run `docker compose up`.
+1. Run `docker ps` to get a list of your running containers.
+1. Run `docker inspect fcc97e066cc8 | grep IPAddress` but use the container ID from your postgres database container.
+1. Copy the IP address to your clipboard.
+1. Access pgAdmin4 via localhost:5050
+1. Create a new server connection using the IP address you copied and the username and password in the docker compose file
 1. Open VS Code in the `/frontend` folder.
 1. Create a `.env` file in the `/frontend` folder. Add a line to it: `SERVER_URL=http://localhost:8080/`
 1. Run `yarn`.
