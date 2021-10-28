@@ -4,7 +4,7 @@ Welcome to the CordField.org wiki!
 
 1. Clone the repo.
 1. Install Docker Desktop
-1. `cd` into the `docker` folder. Run `docker compose up`.
+1. `cd` into the `docker` folder. Run `docker-compose up`.
 1. Run `docker ps` to get a list of your running containers.
 1. Run `docker inspect fcc97e066cc8 | grep IPAddress` but use the container ID from your postgres database container.
 1. Copy the IP address to your clipboard.
