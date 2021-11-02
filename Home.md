@@ -1,5 +1,9 @@
 Welcome to the CordField.org wiki!
 
+## Known issues with setting up your development environment 
+
+1. `testcontainers` doesn't work on some Linux distros. Remove the `testcontainers` lines in the `build.gradle.kts` file and remove or comment out whatever is needed in the test suites to get the code to compile.
+
 ## Development Setup
 
 1. Clone the repo.
