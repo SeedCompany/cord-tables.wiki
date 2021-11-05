@@ -21,7 +21,8 @@ Welcome to the CordField.org wiki!
 1. From the repo root, run `./scripts/buildFEandUpdateAPI.sh` to put the front end build output into the API's `resources/static` folder. You may need to grant execute permissions on the `scripts/*` files.
 1. Open Intellij Community Edition in the `/api` folder.
 1. It should run a gradle task to install dependencies.
-1. To modify the run configuration, find the dropdown menu that runs your code, usually with `api [bootRun]` in it and click on it to `Edit Configuration`.
+1. On the vertical `Gradle` menu on the far right column click and find the `application` menu then double click `bootRun`.
+1. Then modify the run configuration, find the dropdown menu that runs your code, usually with `api [bootRun]` in it and click on it to `Edit Configuration`.
 1. Rename the run config to `LOCAL`
 1. Paste the following on the `Environment variables:` line:  
 SERVER_PORT=8080;  
