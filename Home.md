@@ -15,7 +15,15 @@ Welcome to the CordField.org wiki!
 1. Access pgAdmin4 via localhost:5050
 1. Create a new server connection using the IP address you copied and the username and password in the docker compose file
 1. Open VS Code in the `/frontend` folder.
-1. Create a `.env` file in the `/frontend` folder. Add a line to it: `SERVER_URL=http://localhost:8080/`
+1. Create a `.env` file in the `/frontend` folder. 
+1. Go to [MapBox](https://www.mapbox.com/) and create an account to get an API key.
+1. Go to [Tiny MCE](https://www.tiny.cloud/) and create an account to get an API key.
+1. Add the lines to your `.env` files: 
+```
+SERVER_URL=http://localhost:8080/
+TINY_KEY={{your api key for Tiny MCE}}
+MAPBOX_KEY={{ your api key for MapBox}}
+```
 1. Run `yarn`.
 1. Run `yarn start`.
 1. From the repo root, run `./scripts/buildFEandUpdateAPI.sh` to put the front end build output into the API's `resources/static` folder. You may need to grant execute permissions on the `scripts/*` files.
