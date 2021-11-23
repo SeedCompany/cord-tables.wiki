@@ -33,6 +33,7 @@ MAPBOX_KEY={{ your api key for MapBox}}
 1. Then modify the run configuration, find the dropdown menu that runs your code, usually with `api [bootRun]` in it and click on it to `Edit Configuration`.
 1. Rename the run config to `LOCAL`
 1. Paste the following on the `Environment variables:` line:  
+```
 SERVER_PORT=8080;  
 SERVER_URL=http://localhost:8080;   
 DB_DOMAIN=localhost;    
@@ -44,6 +45,7 @@ CORD_ADMIN_PASSWORD=asdfasdf;
 CORD_API_GRAPHQL_URL=https://api.dev.cordfield.com/graphql;  
 CORD_API_EMAIL=ask;   
 CORD_API_PASSWORD=michael;  
+```
 1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16` or Oracle JDK 17.
 1. Click the play but on the `LOCAL` dropdown to start the api.
 
