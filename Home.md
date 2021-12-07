@@ -48,6 +48,7 @@ CORD_API_PASSWORD=michael;
 SWAGGER_URL=http://localhost:8080;  
 AWS_ACCESS_KEY_ID=asdf;  
 AWS_SECRET_ACCESS_KEY=asdf;  
+EMAIL_SERVER=http://localhost:8080;  
 ```
 1. Click on `wrench` icon in the gradle tab and use the wizard to download `openjdk-16` or Oracle JDK 17.
 1. Click the play but on the `LOCAL` dropdown to start the api.
