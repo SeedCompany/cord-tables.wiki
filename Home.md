@@ -55,6 +55,8 @@ EMAIL_SERVER=http://localhost:8080;
 
 1. Install live reload chrome extension [here](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei)
 
+1. View the frontend from the yarn process, usually localhost:3333. Use the API on the Spring process, usually localhost:8080.
+
 ### Development Setup using WSL: 
 
 Follow the above instructions, but with a modified step 15: 
