@@ -2,7 +2,8 @@
 See Cord-api-v3 repo's `languageGetFromTables` for an example with languages.
 
 ***
-## Cord API
+# Cord API
+
 The repo calls of the following functions in the service files need to be refactored:
 - `readOne`
 - `readMany`
@@ -83,3 +84,12 @@ export function transform[YOUR_COMPONENT]DtoToPayload(obj: Create[YOUR_COMPONENT
 ```
 pretty much just camelCase to snake_case.
 only the createLanguage transformation function is done for now, haven't figured out edit yet
+
+
+***
+* Cordtables
+Some notes on what I had to do with cordtables...
+- finish building out the create input for language
+- add sort, order, and filter to list.
+- tweak the jdbcResult to where it'll return all of components for list
+
