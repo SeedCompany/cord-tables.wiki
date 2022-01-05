@@ -58,8 +58,8 @@ There are dto shapes already defined in the cord-api-v3 repo for each component.
 
 ## Transformation Functions
 You'll make functions that will do the following transformations:
-Tables shape -> API shape
-API dto shape -> Tables shape
+- Tables shape -> API shape
+- API dto shape -> Tables shape
 
 ### Tables shape -> API shape
 You'll need this transformation for when you've gotten data from cordtables and need to return it to the user (like readOne)
