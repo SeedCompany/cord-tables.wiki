@@ -1,5 +1,7 @@
 **Objective**: to refactor cord-api's repo functions to call cord-field's api and return the information in the same shape as what cord-field is expecting from cord-api. 
-See Cord-api-v3 repo's `languageGetFromTables` for an example with languages.
+See Cord-api-v3 repo's `main-repo` for an example with languages.
+
+For adding features, branch off of the `main-repo` branch, add your features, then PR and merge back to `main-repo`. `main-repo` is going to be considered our 'main' branch of development, and will be rebased on the `develop` branch periodically.
 
 ***
 # Cord API
