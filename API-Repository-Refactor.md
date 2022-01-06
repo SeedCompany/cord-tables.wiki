@@ -14,32 +14,42 @@ The repo calls of the following functions in the service files need to be refact
 - `delete`
 - `update`
 
-### readOne
-Let's walk through `readOne`...
+## Steps for adding a component...
 
-- `getFromCordTables` with id as a parameter (see Calling cordtables section for more info)
+- Add a `static readonly TablesToDto` constant variable to the [component]/dto/[component].dto.ts file, with the keys being the keys you would read out from cordtables and the values being the keys they are supposed to be in the cord api. Refer to the component's dto prop keys for this.
 ```
+// For example...
+static readonly TablesToDto = {
+   id: 'id',
+   created_at: 'created_at'    // props from cordtables is usually just snaked_cased version of what's in cord field api.
+   ...
+}
+```
+- Add your data shapes for what is coming from and to cordtables. Create a new file with path/convention: `[component]/dto/tables-[component].ts`. You'll need a base shape, a Read shape, and a list shape. For languages, it's `TablesLanguage`, `TablesReadLanguage`, and `TablesLanguages`, respectively. Take a look at the `language/dto/tables-language.dto.ts` file for an example.
+
+- edit the repo file [component].repository.ts file, and edit the function to call `getFromTables` and transform functions for what you need to do.
+```
+// For example...
+async readOne(langId: ID): Promise<UnsecuredDto<Language>> {
 const response = await getFromCordTables('sc/languages/read', {
       id: langId,
     });
-```
+    const language = response.body;
+    const iLanguage: TablesReadLanguage = JSON.parse(language);
 
-- get the response body, parse it to a cordtables shape, then transform the cordtables shape to cord api's cooresponding dto (see transform functions, dto shapes, and/or table shapes for more info)
-```
- const language = response.body;
- const iLanguage: TablesReadLanguage = JSON.parse(language);
+    const dto: UnsecuredDto<Language> = transformToDto(
+      iLanguage.language,
+      Language.TablesToDto,
 
-    const dto: UnsecuredDto<Language> = transformLanguagePayloadToDto(
-      iLanguage.language
+      // We don't have 'pinned' returning from tables yet, so just hacking it in....
+      { pinned: false }  
     );
+    return dto;
+}
+
 ```
 
-- secure the response, which is not fully implemented yet, but for now doing this:
-`await this.secure(dto, session);`
-
-
-
-## Calling cordtables 
+## Calling getFromcordtables 
 Use the `getFromCordTables` function call from the `cord-api-v3/src/common/cordtables.ts` file. 
 
 The function takes two parameters:
@@ -57,36 +67,14 @@ There are dto shapes already defined in the cord-api-v3 repo for each component.
 
 
 ## Transformation Functions
-You'll make functions that will do the following transformations:
+You have helper functions that will do the following transformations:
 - Tables shape -> API shape
 - API dto shape -> Tables shape
-
-### Tables shape -> API shape
-You'll need this transformation for when you've gotten data from cordtables and need to return it to the user (like readOne)
-These functions take a payload shape from cordtables and maps it into a corresponding cord-api UnsecuredDto<> shape. You're going to need to make your own for components that you do, but it's pretty much like this:
-```
-export function transform[YOUR_COMPONENT]PayloadToDto(obj: Tables[YOUR_COMPONENT]) {
-    return {
-        id: obj.id,
-        someProp: obj.some_prop
-    }
-}
-```
-you're going to usually just convert snake_case to camelCase (which I have been thinking of making a cool generic function for, but some of the props are under a different name, so it'd make the function pretty complicated, but if you want to go for it, go for it).
-
-### API dto shape -> Tables shape
-This transformation is used for making a call to cordtables with information from cord API (like create/edit)
-Looks like this: 
-```
-export function transform[YOUR_COMPONENT]DtoToPayload(obj: Create[YOUR_COMPONENT]) {
-    return {
-        some_prop: obj.someProp
-    }
-}
-```
-pretty much just camelCase to snake_case.
-only the createLanguage transformation function is done for now, haven't figured out edit yet
-
+They are located in the common/cordtables.ts file
+`transformToDto` - you'll use this when you have a payload from cordtables and have to "cord-api"-ify it. it has three parameters:
+- `payloadOrResponse`: the response you've gotten from the `getFromCordTables` call
+- `tablesToDtoMap`: This is going to be the static readonly variable you've defined in the component's dto file. for example, for languages you'd provide `Language.TablesToDto` as the parameter.
+- `addionalKeyValPairs`: this is for anything else that wouldn't be directly covered, in other words, exceptional cases. So far I've used this for defining `{pinned: false}` for language because we don't have `pinned` as a response from cordtables yet, and I've also used it for `ethnologue: ethnologueId` for putting together a payload. See `language.repository.ts` file for the examples.
 
 ***
 # Cordtables
