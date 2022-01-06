@@ -21,7 +21,7 @@ The repo calls of the following functions in the service files need to be refact
 // For example...
 static readonly TablesToDto = {
    id: 'id',
-   created_at: 'created_at'    // props from cordtables is usually just snaked_cased version of what's in cord field api.
+   created_at: 'createdAt'    // props from cordtables is usually just snaked_cased version of what's in cord field api.
    ...
 }
 ```
