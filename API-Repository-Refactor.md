@@ -70,6 +70,7 @@ There are dto shapes already defined in the cord-api-v3 repo for each component.
 You have helper functions that will do the following transformations:
 - Tables shape -> API shape
 - API dto shape -> Tables shape
+
 They are located in the common/cordtables.ts file
 `transformToDto` - you'll use this when you have a payload from cordtables and have to "cord-api"-ify it. it has three parameters:
 - `payloadOrResponse`: the response you've gotten from the `getFromCordTables` call
