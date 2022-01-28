@@ -42,9 +42,9 @@ admin.tokens
 ## Security Concepts
 
 1. If a user is a member of the `Administrators` role, they get access to all data in the database.  
-2. If a user has an entry in the `admin.organization_administrators` table, then the group granted in that table represent the `owning_group` that they get complete access to. Any row that has the `owning_group` column matching their org they will have full access to.
+2. If a user has an entry in the `admin.organization_administrators` table, then the group granted in that table represents the `owning_group` that they get complete access to. Any row that has the `owning_group` column matching their org they will have full access to.
 3. A user's groups (row grants) and roles (column grants) are combined to determine exactly which cells they have access to.
-4. A public role and group exists. Database queries are written to determine if a cell has been opened to the public. All users are granted access to these cells.  
+4. A public role and group exist. Database queries are written to determine if a cell has been opened to the public. All users are granted access to these cells.  
 
 
 
